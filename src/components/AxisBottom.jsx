@@ -17,7 +17,7 @@ export const AxisBottom = ({ xScale, pixelsPerTick, boundsHeight }) => {
       />
       {xScale.ticks(numberOfTicksTarget).map((value) => (
         <g key={value} transform={`translate(${xScale(value)}, 0)`}>
-          <line y2={-boundsHeight} stroke="currentColor" opacity={0.05} />
+          <line y2={-boundsHeight} stroke="currentColor" opacity={0.07} />
           <line y2={TICK_LENGTH} stroke="currentColor" />
           <text
             style={{

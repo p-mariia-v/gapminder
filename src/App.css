@@ -2,7 +2,21 @@ body {
   max-width: 850px;
   margin: 0 auto;
   display: block;
+  background-color: rgb(253, 247, 240);
 }
 .chart {
-  color: gray;
+  color: rgb(60, 57, 57);
+}
+.chart text {
+  fill: currentColor;
+}
+
+h1 {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+p {
+  font-size: 16px;
+  margin-top: 0;
 }

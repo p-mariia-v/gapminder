@@ -3,6 +3,7 @@ import { data } from "./data/data";
 import { scaleLinear, scaleSqrt, scaleOrdinal, extent, min, max } from "d3";
 import { AxisBottom } from "./components/AxisBottom";
 import { AxisLeft } from "./components/AxisLeft";
+import { SizeLegend } from "./components/src/components/SizeLegend";
 
 const width = 850;
 const height = 500;
@@ -11,8 +12,15 @@ const margin = { left: 30, top: 30, right: 30, bottom: 30 };
 const boundsWidth = width - margin.left - margin.right;
 const boundsHeight = height - margin.bottom - margin.top;
 
-const continents = ["Africa", "Americas", "Asia", "Europe", "Oceania"];
-const continentColors = ["#E69F00", "#D55E00", "#009E73", "#0072B2", "#CC79A7"];
+const continents = [
+  "Africa",
+  "Asia",
+  "Oceania",
+  "Americas",
+  "Oceania",
+  "Europe",
+];
+const continentColors = ["#9b2226", "#ee9b00", "#94d2bd", "#005f73", "#001219"];
 
 function App() {
   const xScale = scaleLinear()
@@ -25,7 +33,7 @@ function App() {
     .range([boundsHeight, 0]);
   const sizeScale = scaleSqrt()
     .domain(extent(data, (d) => d.pop))
-    .range([2, 30]);
+    .range([2, 50]);
 
   const colorScale = scaleOrdinal().domain(continents).range(continentColors);
 
@@ -33,10 +41,12 @@ function App() {
     <>
       <div>
         <h1>Does money really make us live longer?</h1>
-        <h3>
-          Wealth is associated with longer lives, but beyond a certain point,
-          more money doesn't necessarily mean many more years of life
-        </h3>
+        <p>
+          Wealthier countries tend to live longer,
+          <br />
+          but the link between money and life expectancy becomes weaker as
+          prosperity grows.
+        </p>
         <svg width={width} height={height} className="chart">
           <g transform={`translate(${margin.left}, ${margin.top})`}>
             {data.map((d, i) => (
@@ -65,6 +75,11 @@ function App() {
               pixelsPerTick={40}
               boundsWidth={boundsWidth}
             />
+          </g>
+          <g
+            transform={`translate(${margin.left + boundsWidth - 110}, ${margin.top + boundsHeight - 20})`}
+          >
+            <SizeLegend sizeScale={sizeScale} />
           </g>
         </svg>
       </div>
