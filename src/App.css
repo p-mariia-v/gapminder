@@ -10,6 +10,11 @@ body {
 .chart text {
   fill: currentColor;
 }
+.chart circle {
+  transition:
+    opacity 0.4s ease,
+    stroke 0.4s ease;
+}
 
 h1 {
   font-size: 42px;
@@ -44,4 +49,21 @@ p {
   height: 12px;
   border-radius: 50%;
   opacity: 0.5;
+}
+
+.chart-wrapper {
+  position: relative;
+}
+
+.tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  margin-top: -8px;
+  padding: 4px 8px;
+  background: rgb(253, 247, 240);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
 }

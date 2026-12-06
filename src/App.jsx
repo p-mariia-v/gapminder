@@ -1,6 +1,7 @@
 import "./App.css";
 import { data } from "./data/data";
 import { scaleLinear, scaleSqrt, scaleOrdinal, extent, min, max } from "d3";
+import { useState } from "react";
 import { AxisBottom } from "./components/AxisBottom";
 import { AxisLeft } from "./components/AxisLeft";
 import { SizeLegend } from "./components/SizeLegend";
@@ -31,6 +32,7 @@ function App() {
 
   const colorScale = scaleOrdinal().domain(continents).range(continentColors);
 
+  const [hovered, setHovered] = useState(null);
   return (
     <>
       <div>
@@ -42,41 +44,62 @@ function App() {
           70 years.
         </p>
         <ColorLegend continents={continents} colorScale={colorScale} />
-        <svg width={width} height={height} className="chart">
-          <g transform={`translate(${margin.left}, ${margin.top})`}>
-            {data.map((d, i) => (
-              <circle
-                key={i}
-                cx={xScale(d.gdpPercap)}
-                cy={yScale(d.lifeExp)}
-                r={sizeScale(d.pop)}
-                fill={colorScale(d.continent)}
-                opacity={0.5}
+
+        <div className="chart-wrapper">
+          <svg width={width} height={height} className="chart">
+            <g transform={`translate(${margin.left}, ${margin.top})`}>
+              {[...data]
+                .sort((a, b) => b.pop - a.pop)
+                .map((d) => (
+                  <circle
+                    key={d.country}
+                    cx={xScale(d.gdpPercap)}
+                    cy={yScale(d.lifeExp)}
+                    r={sizeScale(d.pop)}
+                    fill={colorScale(d.continent)}
+                    opacity={hovered === null ? 0.5 : hovered === d ? 1 : 0.15}
+                    stroke={hovered === d ? "rgb(79, 76, 76)" : "none"}
+                    onMouseEnter={() => setHovered(d)}
+                    onMouseLeave={() => setHovered(null)}
+                  />
+                ))}
+            </g>
+            <g
+              transform={`translate(${margin.left}, ${boundsHeight + margin.top})`}
+            >
+              <AxisBottom
+                xScale={xScale.nice()}
+                pixelsPerTick={60}
+                boundsHeight={boundsHeight}
               />
-            ))}
-          </g>
-          <g
-            transform={`translate(${margin.left}, ${boundsHeight + margin.top})`}
-          >
-            <AxisBottom
-              xScale={xScale.nice()}
-              pixelsPerTick={60}
-              boundsHeight={boundsHeight}
-            />
-          </g>
-          <g transform={`translate(${margin.left}, ${margin.top})`}>
-            <AxisLeft
-              yScale={yScale.nice()}
-              pixelsPerTick={40}
-              boundsWidth={boundsWidth}
-            />
-          </g>
-          <g
-            transform={`translate(${margin.left + boundsWidth - 110}, ${margin.top + boundsHeight - 20})`}
-          >
-            <SizeLegend sizeScale={sizeScale} />
-          </g>
-        </svg>
+            </g>
+            <g transform={`translate(${margin.left}, ${margin.top})`}>
+              <AxisLeft
+                yScale={yScale.nice()}
+                pixelsPerTick={40}
+                boundsWidth={boundsWidth}
+              />
+            </g>
+            <g
+              transform={`translate(${margin.left + boundsWidth - 110}, ${margin.top + boundsHeight - 20})`}
+            >
+              <SizeLegend sizeScale={sizeScale} />
+            </g>
+          </svg>
+
+          {hovered && (
+            <div
+              className="tooltip"
+              style={{
+                left: margin.left + xScale(hovered.gdpPercap),
+                top:
+                  margin.top + yScale(hovered.lifeExp) - sizeScale(hovered.pop),
+              }}
+            >
+              {hovered.country}
+            </div>
+          )}
+        </div>
       </div>
     </>
   );
