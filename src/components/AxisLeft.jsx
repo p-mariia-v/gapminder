@@ -1,3 +1,5 @@
+import { transition } from "d3";
+
 const TICK_LENGTH = 4;
 
 export const AxisLeft = ({ yScale, pixelsPerTick, boundsWidth }) => {
@@ -27,6 +29,16 @@ export const AxisLeft = ({ yScale, pixelsPerTick, boundsWidth }) => {
           </text>
         </g>
       ))}
+      <text
+        x={-height / 2}
+        y={-45}
+        fontSize={12}
+        fill="currentColor"
+        textAnchor="middle"
+        transform="rotate(-90)"
+      >
+        GDP per capita ($)
+      </text>
     </>
   );
 };

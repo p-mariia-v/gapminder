@@ -5,7 +5,7 @@ body {
   background-color: rgb(253, 247, 240);
 }
 .chart {
-  color: rgb(60, 57, 57);
+  color: rgb(126, 124, 124);
 }
 .chart text {
   fill: currentColor;
@@ -14,9 +14,34 @@ body {
 h1 {
   font-size: 42px;
   margin-bottom: 8px;
+  color: rgb(55, 53, 53);
 }
 
 p {
   font-size: 16px;
   margin-top: 0;
+  margin-bottom: 8px;
+  color: rgb(55, 53, 53);
+}
+
+.color-legend {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 40px;
+  gap: 20px;
+  font-size: 11px;
+  color: rgb(79, 76, 76);
+}
+
+.color-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  opacity: 0.5;
 }

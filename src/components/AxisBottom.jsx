@@ -30,6 +30,15 @@ export const AxisBottom = ({ xScale, pixelsPerTick, boundsHeight }) => {
           </text>
         </g>
       ))}
+      <text
+        x={width / 2}
+        y={45}
+        fontSize={12}
+        fill="currentColor"
+        textAnchor="middle"
+      >
+        GDP per capita ($)
+      </text>
     </>
   );
 };

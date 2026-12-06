@@ -7,10 +7,10 @@ const legendValues = [
 export const SizeLegend = ({ sizeScale }) => {
   // radius of the biggest circle – used to place lines and labels
   const maxRadius = sizeScale(legendValues[0].value);
-  const lineEnd = maxRadius + 40;
+  const lineEnd = maxRadius + 20;
 
   return (
-    <g style={{ color: "rgb(79, 76, 76)" }}>
+    <g>
       <text
         x={-maxRadius + 12}
         y={-maxRadius * 2 - 15}

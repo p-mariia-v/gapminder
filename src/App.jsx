@@ -3,23 +3,17 @@ import { data } from "./data/data";
 import { scaleLinear, scaleSqrt, scaleOrdinal, extent, min, max } from "d3";
 import { AxisBottom } from "./components/AxisBottom";
 import { AxisLeft } from "./components/AxisLeft";
-import { SizeLegend } from "./components/src/components/SizeLegend";
+import { SizeLegend } from "./components/SizeLegend";
+import { ColorLegend } from "./components/ColorLegend";
 
 const width = 850;
 const height = 500;
 
-const margin = { left: 30, top: 30, right: 30, bottom: 30 };
+const margin = { left: 60, top: 10, right: 0, bottom: 60 };
 const boundsWidth = width - margin.left - margin.right;
 const boundsHeight = height - margin.bottom - margin.top;
 
-const continents = [
-  "Africa",
-  "Asia",
-  "Oceania",
-  "Americas",
-  "Oceania",
-  "Europe",
-];
+const continents = ["Africa", "Asia", "Oceania", "Americas", "Europe"];
 const continentColors = ["#9b2226", "#ee9b00", "#94d2bd", "#005f73", "#001219"];
 
 function App() {
@@ -42,11 +36,12 @@ function App() {
       <div>
         <h1>Does money really make us live longer?</h1>
         <p>
-          Wealthier countries tend to live longer,
-          <br />
-          but the link between money and life expectancy becomes weaker as
-          prosperity grows.
+          Life expectancy varies most among the poorest countries, ranging from
+          42 to 67 years. <br />
+          But once GDP per capita reaches around $5,000, most countries surpass
+          70 years.
         </p>
+        <ColorLegend continents={continents} colorScale={colorScale} />
         <svg width={width} height={height} className="chart">
           <g transform={`translate(${margin.left}, ${margin.top})`}>
             {data.map((d, i) => (
