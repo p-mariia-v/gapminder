@@ -20,7 +20,7 @@ function App() {
 
   return (
     <>
-      <svg width={width} height={height}>
+      <svg width={width} height={height} className='chart'>
       <g transform={`translate(${margin.left}, ${margin.top})`}>
         {data.map((d, i) => (
             <circle
