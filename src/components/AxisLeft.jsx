@@ -1,4 +1,4 @@
-const TICK_LENGTH = 6;
+const TICK_LENGTH = 4;
 
 export const AxisLeft = ({ yScale, pixelsPerTick, boundsWidth }) => {
   const range = yScale.range();
@@ -14,7 +14,7 @@ export const AxisLeft = ({ yScale, pixelsPerTick, boundsWidth }) => {
       />
       {yScale.ticks(numberOfTicksTarget).map((value) => (
         <g key={value} transform={`translate(0, ${yScale(value)})`}>
-          <line x2={boundsWidth} stroke="currentColor" opacity={0.1} />
+          <line x2={boundsWidth} stroke="currentColor" opacity={0.05} />
           <line x2={-TICK_LENGTH} stroke="currentColor" />
           <text
             style={{

@@ -1,6 +1,6 @@
-const TICK_LENGTH = 6;
+const TICK_LENGTH = 4;
 
-export const AxisBottom = ({ xScale, pixelsPerTick, boundsHeight}) => {
+export const AxisBottom = ({ xScale, pixelsPerTick, boundsHeight }) => {
   const range = xScale.range();
   const width = range[1] - range[0];
   const numberOfTicksTarget = Math.floor(width / pixelsPerTick);
@@ -8,12 +8,16 @@ export const AxisBottom = ({ xScale, pixelsPerTick, boundsHeight}) => {
   return (
     <>
       <line
-        x1={range[0]} y1={0} x2={range[1]} y2={0}
-        stroke="currentColor" fill="none"
+        x1={range[0]}
+        y1={0}
+        x2={range[1]}
+        y2={0}
+        stroke="currentColor"
+        fill="none"
       />
       {xScale.ticks(numberOfTicksTarget).map((value) => (
         <g key={value} transform={`translate(${xScale(value)}, 0)`}>
-          <line y2={-boundsHeight} stroke="currentColor" opacity={0.2}/>
+          <line y2={-boundsHeight} stroke="currentColor" opacity={0.05} />
           <line y2={TICK_LENGTH} stroke="currentColor" />
           <text
             style={{
